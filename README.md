@@ -2,74 +2,111 @@
 
 # CodeMaster
 
-This template should help get you started developing with Vue 3 in Vite.
+**CodeMaster** is a gamified, offline-first Progressive Web Application (PWA) designed to help developers master technical concepts through interactive quizzes. Built with **Vue 3**, **TypeScript**, and **Vite**, it offers a modern mobile-first experience with comprehensive progress tracking.
 
-## Recommended IDE Setup
+> **Note:** The application interface is currently in French 🇫🇷.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## ✨ Key Features
 
-## Recommended Browser Setup
+- **🎮 Gamification System**
+  - Earn XP for every correct answer.
+  - Maintain daily streaks ("Série") to boost engagement.
+  - Unlock unique badges based on performance and milestones.
+  - **Daily Challenge:** Special mode with double XP rewards.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- **📊 Comprehensive Statistics**
+  - Visual progress tracking with [Chart.js](https://www.chartjs.org/).
+  - Track average scores, total quizzes played, and best performances.
+  - Detailed history of past sessions.
 
-## Type Support for `.vue` Imports in TS
+- **📱 Modern User Experience**
+  - **Mobile-First:** Optimized for touch devices with a responsive layout.
+  - **PWA Support:** Installable on devices for a native-like feel.
+  - **Animations:** Smooth transitions and celebratory effects (Confetti).
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+- **💾 Robust Persistence**
+  - **Offline-First:** Uses **IndexedDB** to store all data locally.
+  - **Data Management:** Import/Export functionality for question sets (JSON format).
+  - **Session Resume:** Automatically save and resume incomplete quiz sessions.
 
-## Customize configuration
+## 🛠️ Tech Stack
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+- **Core:** [Vue 3](https://vuejs.org/) (Composition API, `<script setup>`)
+- **Build Tool:** [Vite 7](https://vitejs.dev/)
+- **Language:** [TypeScript 5](https://www.typescriptlang.org/) (Strict Mode)
+- **State Management:** [Pinia](https://pinia.vuejs.org/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Storage:** Native IndexedDB (Repository Pattern)
+- **Routing:** [Vue Router 4](https://router.vuejs.org/)
+- **Icons:** [Phosphor Icons](https://phosphoricons.com/)
 
-## Project Setup
+## 🚀 Getting Started
 
-```sh
-npm install
-```
+### Prerequisites
 
-### Compile and Hot-Reload for Development
+- Node.js (v20 or higher recommended)
+- npm
 
-```sh
-npm run dev
-```
+### Installation
 
-### Type-Check, Compile and Minify for Production
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/yourusername/codemaster.git
+    cd codemaster
+    ```
 
-```sh
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
+
+3.  **Start the development server:**
+    ```bash
+    npm run dev
+    ```
+    Access the app at `http://localhost:5174`.
+
+## 🏗️ Building for Production
+
+To create an optimized production build:
+
+```bash
 npm run build
 ```
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+The output will be in the `dist/` directory. You can preview it locally using:
 
-```sh
-npm run test:unit
+```bash
+npm run preview
 ```
 
-### Run End-to-End Tests with [Playwright](https://playwright.dev)
+## 🧪 Testing
 
-```sh
-# Install browsers for the first run
-npx playwright install
+- **Unit Tests (Vitest):**
+    ```bash
+    npm run test:unit
+    ```
 
-# When testing on CI, must build the project first
-npm run build
+- **End-to-End Tests (Playwright):**
+    ```bash
+    npm run test:e2e
+    ```
 
-# Runs the end-to-end tests
-npm run test:e2e
-# Runs the tests only on Chromium
-npm run test:e2e -- --project=chromium
-# Runs the tests of a specific file
-npm run test:e2e -- tests/example.spec.ts
-# Runs the tests in debug mode
-npm run test:e2e -- --debug
+## 📂 Project Structure
+
+```
+src/
+├── components/   # Reusable UI components (Common, Quiz, Stats, etc.)
+├── composables/  # Shared logic (Vue Composables)
+├── db/           # IndexedDB configuration and Repositories
+├── logic/        # Core game logic (Scoring, Gamification)
+├── router/       # Route definitions
+├── stores/       # Pinia state stores (Data, Quiz, Stats)
+├── types/        # TypeScript interfaces and models
+├── views/        # Page-level components
+└── App.vue       # Root component
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+## 📄 License
 
-```sh
-npm run lint
-```
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
