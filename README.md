@@ -1,75 +1,104 @@
-![Mockups](public/Mockups.png)
+<div align="center">
+  <img src="public/codemaster_cover.png" alt="CodeMaster Cover" width="100%" style="border-radius: 8px;">
+  
+  <h3>CodeMaster</h3>
+  
+  <p>
+    Master technical concepts through an interactive, gamified, and offline-first Progressive Web Application.
+  </p>
+</div>
 
-# CodeMaster
+<br>
 
-This template should help get you started developing with Vue 3 in Vite.
+<div align="center">
+  <img src="public/codemaster_screenshot.jpg" alt="CodeMaster Interface" width="800" style="border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);">
+</div>
 
-## Recommended IDE Setup
+<br>
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## ✨ Core Features
 
-## Recommended Browser Setup
+- **🎮 Gamified Learning System**
+  Stay motivated with a robust XP system, daily streaks ("Série"), and a "Daily Challenge" mode that rewards consistent practice with double points.
+  
+- **📊 Detailed Analytics Dashboard**
+  Visualize your growth with dynamic charts powered by [Chart.js](https://www.chartjs.org/). Track your average scores, total quizzes played, and evolution over time.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- **💾 Offline-First Architecture**
+  Built with a local-first approach using **IndexedDB**. All your progress, badges, and question history are stored securely on your device, requiring no internet connection.
 
-## Type Support for `.vue` Imports in TS
+- **🏆 Achievement System**
+  Unlock unique badges based on your performance, consistency, and mastery of specific categories (e.g., "Speedster", "Perfect Week", "JS Master").
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## 🛠️ Tech Stack
 
-## Customize configuration
+- **Framework**: [Vue 3](https://vuejs.org/) (Composition API, `<script setup>`)
+- **Language**: [TypeScript](https://www.typescriptlang.org/) (Strict Mode)
+- **State Management**: [Pinia](https://pinia.vuejs.org/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Build Tool**: [Vite](https://vitejs.dev/)
+- **Storage**: Native IndexedDB (Repository Pattern)
+- **Testing**: [Vitest](https://vitest.dev/) & [Playwright](https://playwright.dev/)
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+## 🚀 Getting Started
 
-## Project Setup
+Follow these steps to get a local copy up and running in less than 5 minutes.
 
-```sh
+### Prerequisites
+
+- **Node.js** (v20+ recommended) - [Download](https://nodejs.org/)
+- **npm** (Included with Node.js)
+
+### 1. Installation
+
+Clone the repository and install the dependencies:
+
+```bash
+git clone https://github.com/yourusername/codemaster.git
+cd codemaster
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+### 2. Environment Variables
 
-```sh
+Create a `.env` file in the root directory to configure your local environment.
+
+> **⚠️ Important:** Never commit your `.env` file to version control. It is already included in `.gitignore`.
+
+Although the project works with defaults, you can customize the following variables:
+
+```bash
+# Optional: Port for the development server (default: 5174)
+VITE_PORT=5174
+
+# Optional: Base URL if deploying to a subdirectory
+VITE_BASE_URL=/
+```
+
+### 3. Run the Development Server
+
+Start the local development server:
+
+```bash
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+The application will be available at `http://localhost:5174` (or the port you specified).
 
-```sh
-npm run build
-```
+## ⚙️ Configuration / Architecture
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+### Data Persistence
+This project uses the **Repository Pattern** to interact with IndexedDB. 
+- **Location:** `src/db/`
+- **Schema:** 
+  - `questions`: Stores the quiz content.
+  - `sessions`: Stores history of played quizzes.
+  - `categories`: Stores metadata for quiz topics.
+  - `stats`: Aggregated user performance metrics.
 
-```sh
-npm run test:unit
-```
+### Question Format
+Questions are loaded from JSON files located in `public/questions/`. You can extend the quiz bank by adding new JSON files following the `Question` interface defined in `src/types/models.ts`.
 
-### Run End-to-End Tests with [Playwright](https://playwright.dev)
+## 📄 License
 
-```sh
-# Install browsers for the first run
-npx playwright install
-
-# When testing on CI, must build the project first
-npm run build
-
-# Runs the end-to-end tests
-npm run test:e2e
-# Runs the tests only on Chromium
-npm run test:e2e -- --project=chromium
-# Runs the tests of a specific file
-npm run test:e2e -- tests/example.spec.ts
-# Runs the tests in debug mode
-npm run test:e2e -- --debug
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+Distributed under the MIT License. See `LICENSE` for more information.
